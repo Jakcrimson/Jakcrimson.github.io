@@ -39,6 +39,12 @@ layout: default
           <span class="period__orgname">{{ inst.name }}{% if job.location %} · {{ job.location }}{% endif %}</span>
         </div>
         {%- if job.summary %}<p class="period__summary">{{ job.summary }}</p>{% endif %}
+        {%- if job.directors or job.supervisors %}
+        <p class="period__summary period__supervision">
+          {%- if job.directors %}<span class="label">Directors</span> {{ job.directors | join: " · " }}{% endif -%}
+          {%- if job.supervisors %}{% if job.directors %}<br>{% endif %}<span class="label">Co-supervisors</span> {{ job.supervisors | join: " · " }}{% endif -%}
+        </p>
+        {%- endif %}
       </article>
     {%- endfor -%}
   </section>
@@ -65,9 +71,30 @@ layout: default
     {%- endfor -%}
   </section>
 
-  <section>
+  {%- assign talks = site.posts | where: "kind", "talk" | sort: "date" | reverse -%}
+  {%- if talks.size > 0 %}
+  <section style="margin-bottom:3rem">
     <div class="section-head">
       <span class="section-head__num">03</span>
+      <h2 class="section-head__title">Talks</h2>
+    </div>
+
+    {%- for t in talks -%}
+      <article class="period">
+        <span class="period__dot" aria-hidden="true"></span>
+        <div class="period__head">
+          <span class="period__dates">{{ t.date | date: "%b %Y" }}</span>
+        </div>
+        <h3 class="period__role"><a href="{{ t.url | relative_url }}">{{ t.title }}</a></h3>
+        {%- if t.description %}<p class="period__summary">{{ t.description }}</p>{% endif %}
+      </article>
+    {%- endfor -%}
+  </section>
+  {%- endif %}
+
+  <section>
+    <div class="section-head">
+      <span class="section-head__num">0{% if talks.size > 0 %}4{% else %}3{% endif %}</span>
       <h2 class="section-head__title">Skills &amp; languages</h2>
     </div>
 

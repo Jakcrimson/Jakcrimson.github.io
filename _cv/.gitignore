@@ -1,0 +1,6 @@
+# Build artefacts. Only the .tex is tracked; the published PDF is
+# copied to ../assets/docs/pierre-lague-cv.pdf.
+*.aux
+*.log
+*.out
+*.pdf

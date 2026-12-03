@@ -1,0 +1,236 @@
+% =====================================================================
+% Pierre Lague — academic CV
+%
+% This is the source of /assets/docs/pierre-lague-cv.pdf, the CV linked
+% from the home page and from /cv/. It lives in the repository so the
+% published PDF is reproducible and versioned.
+%
+% Build (from the repository root):
+%     pdflatex -output-directory=_cv _cv/pierre-lague-cv.tex
+%     cp _cv/pierre-lague-cv.pdf assets/docs/pierre-lague-cv.pdf
+%
+% `_cv/` begins with an underscore, so Jekyll ignores it and nothing
+% here is published except the PDF that is copied out by hand.
+%
+% Density is deliberate: one line per fact, sub-bullets only where a
+% result needs more than a line. Folding a one-item list into its
+% subtitle removes a bullet, an indent and a blank line for no loss.
+%
+% Ordering is deliberate too: output and service before education,
+% because that is the order the reader triages in.
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=1.5cm,bottom=1.5cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+% --- palette: the European blue used on the site ----------------------
+\definecolor{accent}{HTML}{003399}
+\definecolor{muted}{HTML}{4C525F}
+\definecolor{faint}{HTML}{666E7C}
+
+\hypersetup{colorlinks=true, urlcolor=accent, linkcolor=accent}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+
+% --- section headings -------------------------------------------------
+\titleformat{\section}
+  {\normalfont\footnotesize\bfseries\color{accent}\MakeUppercase}
+  {}{0pt}{}[\vspace{-0.85em}\rule{\linewidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{1.40em}{0.72em}
+
+% --- entry macros -----------------------------------------------------
+% \entry{title}{right-hand side (dates, venue, status)}
+% Two minipages rather than \hfill: a long title wraps inside its own
+% column instead of running into the date.
+\newcommand{\entry}[2]{%
+  \par\vspace{0.52em}%
+  \noindent%
+  \begin{minipage}[t]{0.745\linewidth}\raggedright\strut\textbf{#1}\end{minipage}%
+  \hfill%
+  \begin{minipage}[t]{0.235\linewidth}\raggedleft\strut{\footnotesize\color{faint}#2}\end{minipage}%
+  \par\nopagebreak[4]%
+}
+% \sub{affiliation / supervisors / the one line of detail} — kept with its title
+\newcommand{\sub}[1]{\par\vspace{0.10em}{\small\color{muted}#1}\par\vspace{0.1em}\nopagebreak[4]}
+
+\newenvironment{points}
+  {\begin{itemize}[leftmargin=1.1em,itemsep=0.2em,topsep=0.3em,parsep=0pt,
+                   label=\textcolor{accent}{\scriptsize$\bullet$}]\small}
+  {\end{itemize}}
+
+% status tag, so no claim is read above the status it has reached
+\newcommand{\status}[1]{{\footnotesize\color{faint}\textit{#1}}}
+
+\begin{document}
+
+% =====================================================================
+% Header
+% =====================================================================
+{\LARGE\bfseries Pierre Lague}\\[0.32em]
+{\small\color{muted}PhD Student --- Machine Learning \& Statistics \quad·\quad
+Inria Rennes (I4S) $\times$ DGA $\times$ Université d'Angers}\\[0.5em]
+{\footnotesize
+\href{mailto:pierre.lague@inria.fr}{pierre.lague@inria.fr} \quad·\quad
+\href{https://jakcrimson.github.io}{jakcrimson.github.io} \quad·\quad
+\href{https://github.com/Jakcrimson}{github.com/Jakcrimson} \quad·\quad
+Rennes, France}
+
+% =====================================================================
+\section{Research}
+
+Extreme-value statistics and deep learning. The current line of work treats
+extrapolation beyond the observed record as an out-of-distribution problem: what
+a model reports at a long horizon cannot be checked on held-out data, so the
+guarantee has to be established before the fit rather than after it. Earlier
+work was in multi-agent reinforcement learning.
+
+% =====================================================================
+\section{Manuscripts}
+
+\entry{The Price of Pooling: How Heterogeneous Groups Worsen Extreme-Value Extrapolation}{AISTATS 2027}
+\sub{P. Lague. \status{Under review.} Code and full reproduction available on request.}
+\begin{points}
+  \item Extreme-value extrapolation error factorizes, in closed form, into a
+        \emph{horizon} factor and a \emph{grouping} factor --- so the cost of
+        pooling heterogeneous regimes is invisible to any holdout and largest at
+        the return horizon. Introduces the $\varepsilon$-contract: an
+        energy-distance homogeneity audit, block-resampled to preserve temporal
+        dependence, that certifies a grouping \emph{before} any model is fitted.
+  \item Finite-sample rates under intra-block independence. Evaluated on 95 wind
+        and 103 rainfall records and 11 documented currency regimes; the audit
+        matches fit-based selection on held-out predictive likelihood while
+        splitting only 5\% of records under random labels, against 66\% for
+        cross-validation and 48\% for Hosking--Wallis.
+\end{points}
+
+\entry{A Framework for Non-Stationary Vibration Environmental Tailoring: Theoretical Foundations and Open-Source Implementation}{MSSP}
+\sub{P. Lague, A. Clou, S. Aubin, M. Doehler, N. Gutowski, C. Droz.
+\status{Tutorial proposal submitted for prior approval.} Foundations, validation
+and open-source implementation of the procedure that derives a laboratory
+vibration specification from measured field data, under MIL-STD-810H and NATO
+STANAG 4370.}
+
+% =====================================================================
+\section{Talks}
+
+\entry{The Price of Pooling --- quand des groupes hétérogènes faussent l'extrapolation des extrêmes}{Dec 2026}
+\sub{Seminar, LERIA laboratory, Université d'Angers. Slides in French.}
+
+% =====================================================================
+\section{Service}
+
+% The review folder holds 4 assigned submissions but only 2 written reviews
+% (502, 916). Stated without a count so nothing is claimed above what is
+% evidenced — put the real number back if all 4 were completed.
+\entry{Reviewer, AISTATS 2027}{}
+
+% =====================================================================
+\section{Software}
+
+\entry{\texttt{e-contract} --- reference implementation of the $\varepsilon$-contract}{Python}
+\sub{Every closed form and constant of the paper re-derived programmatically; 38
+experiment scripts reproducing all tables and figures end to end; supplementary
+material byte-identical to the submitted archive.}
+
+\entry{\texttt{DBMPy} --- Disjoint Block Method for vibration analysis}{Python, open source}
+\sub{With DGA Techniques Terrestres. AFNOR-compliant toolkit for vibration
+analysis and life-profile synthesis, built to replace closed in-house tooling in
+qualification work. The standard it implements is the most developed environment
+tailoring standard in use and is being proposed for NATO adoption. Documentation
+on Inria GitLab Pages; software deposit filed.}
+
+% =====================================================================
+\section{Education}
+
+\entry{PhD, Machine Learning \& Statistics}{Oct 2025 --- present}
+\sub{Inria Rennes, team I4S $\times$ Université d'Angers (LERIA) $\times$ DGA
+Techniques Terrestres. Funded by the Agence de l'innovation de défense.
+Artificial intelligence for the mechanical durability of systems subjected to
+severe vibratory loads --- military application.}
+\sub{\emph{Directors}: Christophe Droz (Inria), Nicolas Gutowski (Université
+d'Angers). \emph{Co-supervisors}: Michael Doehler (Inria), Sébastien Aubin and
+Arnaud Clou (DGA).}
+
+\entry{MSc Machine Learning}{2023 --- 2025}
+\sub{Université de Lille. With honours --- ranked 4th/16 (year 1), 3rd/16 (year 2).}
+
+\entry{MSc Complex Systems Engineering --- first year}{2022 --- 2023}
+\sub{Université de Technologie de Compiègne. With honours.}
+
+\entry{BSc Computer Science --- CMI programme}{2019 --- 2022}
+\sub{Université Bretagne Sud. Graduated class major.}
+
+% =====================================================================
+\section{Experience}
+
+\entry{Machine Learning Engineer, apprenticeship}{Sep 2024 --- Aug 2025}
+\sub{Sudo Group, Lille --- R\&D team. Time-series forecasting for cloud
+commitment recommendation; led the research track and shipped the resulting
+production features.}
+
+\entry{AI Research Engineer, intern}{Jan --- Feb 2023}
+\sub{CNRS, OSUR, Rennes. Objective evaluation of a 3D point cloud classification
+algorithm against benchmarked urban LiDAR data.}
+
+\entry{AI Research Engineer, intern}{May --- Aug 2022}
+\sub{CNRS, LETG, Rennes. Semantic segmentation for ultra-high-resolution UAV
+imagery: state of the art and experimental comparison.}
+
+\entry{AI Engineer, intern}{Apr --- Jul 2021}
+\sub{Accenture Technology, Nantes. Predictive modelling of road surface condition.}
+
+% =====================================================================
+\section{Teaching}
+
+\entry{Lecturer --- Machine Learning, third-year bachelor}{2026 --- present}
+\sub{Université Catholique de l'Ouest, Angers. 25 hours, designed and written
+from scratch: from the supervised learning pipeline through to CNNs, U-Net and
+variational auto-encoders. Lectures, labs and two written exams. Taught in French.}
+
+\entry{Student tutor --- mathematics, computer science, English}{2021 --- 2022}
+
+% =====================================================================
+\section{Earlier Research}
+
+\entry{Load-balancing and Task Allocation in Dynamic Multi-Agent Systems}{2025}
+\sub{MSc thesis, Université de Lille. Supervised by Pr.\ Maxime Morge.}
+
+\entry{Leveraging Machine Learning for Dynamic Cloud Commitment Recommendations}{2025}
+\sub{Apprenticeship thesis, Sudo Group. Reviewed by Pr.\ Marc Tommasi (Université de Lille).}
+
+\entry{Reinforcement learning and general-purpose communication in complex environments}{2023}
+\sub{Research report, Université de Lille.}
+
+% =====================================================================
+\section{Writing on AI Governance}
+
+\entry{A Moment to Talk About AI}{2026}
+\sub{Why frontier labs need binding, synchronised pacing rules, and why
+early-career researchers should sit on the bodies that write them.}
+
+\entry{WAIRO --- A Global AI Regulation Framework}{2025}
+\sub{A proposal for an independent global AI regulation office: departmental
+structure, funding model, and a phased route to adoption.}
+
+% =====================================================================
+\section{Technical}
+
+{\small
+\textbf{Languages \& tools} \quad Python (NumPy, SciPy, PyTorch), R, C++, \LaTeX, Git.\\[0.25em]
+\textbf{Methods} \quad Extreme-value theory, out-of-distribution extrapolation,
+physics-informed neural networks, multi-agent reinforcement learning, deep
+learning, signal processing (time, frequency, time--frequency).\\[0.25em]
+\textbf{Spoken} \quad French (native), English (bilingual --- TOEIC 980).
+}
+
+\end{document}
