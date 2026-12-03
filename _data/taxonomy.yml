@@ -178,6 +178,9 @@ kinds:
   - id: essay
     label: Essay
     blurb: Argued pieces and proposals written outside the thesis.
+  - id: talk
+    label: Talk
+    blurb: Seminars and presentations given to an audience.
   - id: teaching
     label: Teaching
     blurb: Course material — lectures and lab sheets.
