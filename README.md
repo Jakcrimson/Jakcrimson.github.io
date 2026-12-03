@@ -1,7 +1,7 @@
 # jakcrimson.github.io
 
-Personal research site of Pierre Lague — PhD student in physics-informed AI at
-Inria, Rennes. Live at **https://jakcrimson.github.io**.
+Personal research site of Pierre Lague — PhD student in machine learning and
+statistics at Inria, Rennes. Live at **https://jakcrimson.github.io**.
 
 Static site, built with Jekyll, deployed to GitHub Pages by
 `.github/workflows/jekyll.yml` on every push to `main`. The theme is written for

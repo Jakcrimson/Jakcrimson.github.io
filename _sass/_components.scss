@@ -319,6 +319,14 @@ html[data-theme="dark"] .logo img { filter: grayscale(1) invert(1) brightness(1.
     font-size: 0.9375rem;
   }
 
+  // Supervision: a record, not prose, so it is set below the summary.
+  &__supervision {
+    font-size: 0.875rem;
+    line-height: 1.7;
+
+    .label { margin-right: 0.45rem; }
+  }
+
   &__highlights {
     max-width: 42rem;
     margin: 0 0 1rem;

@@ -4,8 +4,9 @@ title: Curriculum vitae
 kicker: CV
 permalink: /cv/
 lede: >-
-  PhD student in physics-informed AI. Machine learning research and engineering
+  PhD student in machine learning and statistics. Research and engineering
   across public laboratories and industry.
 description: >-
-  Curriculum vitae of Pierre Lague — PhD student in physics-informed AI at Inria.
+  Curriculum vitae of Pierre Lague — PhD student in machine learning and
+  statistics at Inria.
 ---

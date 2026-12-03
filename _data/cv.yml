@@ -22,14 +22,23 @@ experience:
     start: 2025-10-01
     end:
     location: Rennes, France
+    # Direction / encadrement as stated on the thesis presentation slide.
+    directors:
+      - Christophe Droz (Inria)
+      - Nicolas Gutowski (Université d'Angers)
+    supervisors:
+      - Michael Doehler (Inria)
+      - Sébastien Aubin (DGA)
+      - Arnaud Clou (DGA)
     summary: >-
       Artificial intelligence for the optimization of the mechanical durability of
       systems subjected to severe vibratory loads. Funded by the AID (Agence de
       l'innovation de défense), run as a consortium between the DGA, the University
       of Angers and the University of Rennes.
     highlights:
-      - Physics-informed neural networks for fatigue and damage estimation
+      - Extreme value statistics and extrapolation beyond the observed record
       - Time, frequency and time–frequency characterisation of vibratory signals
+      - Physics-informed neural networks for fatigue and damage estimation
       - Military application — durability under severe vibratory loading
 
   - id: teaching-uco
@@ -41,13 +50,14 @@ experience:
     end:
     location: Angers, France
     summary: >-
-      Ten hours of machine learning for third-year bachelor students: lectures
-      and lab sessions, taking the class from the general shape of a supervised
-      learning problem through to convolutional networks, U-Net and variational
-      auto-encoders. Taught in French.
+      Twenty-five hours of machine learning for third-year bachelor students,
+      taking the class from the general shape of a supervised learning problem
+      through to convolutional networks, U-Net and variational auto-encoders.
+      Taught in French.
     highlights:
-      - Course designed and written from scratch — 120 slides over four sessions
-      - Lectures delivered; lab sheets in preparation
+      - Course designed and written from scratch
+      - Lectures, lab sessions and two written exams
+      - Lab sheets to be published here
 
   - id: sudo-apprenticeship
     affiliation: sudo
@@ -153,14 +163,13 @@ education:
       calculus, dynamical systems and stability, simulation of dynamic systems.
     thesis:
 
-  # NOTE — the CV reads "Sept. 2021 - June 2023" for the UBS bachelor, which overlaps
-  # the UTC year above. The coursework published here is all L3 / CMI from 2021-22,
-  # so the final year is what is shown. Adjust `start` if the full BSc span is wanted.
+  # The three-year CMI programme. Only the final year (L3, 2021-22) has
+  # coursework published here.
   - id: bsc-ubs
     affiliation: ubs
     degree: BSc Computer Science — CMI programme
     institution: ubs
-    start: 2021-09-01
+    start: 2019-09-01
     end: 2022-06-01
     location: Vannes, France
     honours: Graduated class major
@@ -178,12 +187,12 @@ languages:
 skills:
   - group: Research
     items:
-      - Physics-informed neural networks
       - Extreme value statistics
-      - Explainable AI
+      - Out-of-distribution extrapolation
+      - Physics-informed neural networks
       - Reinforcement learning / MARL
       - Mechanical physics & vibratory signals
-      - Long-term project lead
+      - Explainable AI
   - group: Programming
     items:
       - Python
