@@ -39,6 +39,15 @@ remote sensing, time-series forecasting.
 {%- for p in reviews %}{% include entry.html post=p %}{% endfor -%}
 </ul>
 
+## Exploratory work
+
+Questions taken up beside the thesis and carried far enough to be judged.
+
+{% assign explorations = site.posts | where: "kind", "exploration" %}
+<ul class="entries">
+{%- for p in explorations %}{% include entry.html post=p %}{% endfor -%}
+</ul>
+
 ## Earlier research
 
 Theses, research projects and the placements they came out of.

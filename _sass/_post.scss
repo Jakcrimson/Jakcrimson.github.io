@@ -87,6 +87,26 @@
 
   img { border-radius: var(--radius); }
 
+  // Figures. A dense multi-panel plot is unreadable squeezed into the 42rem
+  // prose measure, so where the page has room to spare — the two-column
+  // article layout starts at 62em, and by 78em the side margins are wider than
+  // the spill — a figure grows evenly into both margins. Narrower than that it
+  // stays in the column, and the caption links through to the full file.
+  figure {
+    margin: 2.25rem 0;
+
+    img { display: block; width: 100%; }
+    a { border: 0; }
+  }
+
+  // 48rem is the limit: the gap to the table of contents is 3.5rem, so a
+  // centred figure can spill 3rem each side and still clear it. Anything
+  // wider lands on the contents list. Detail beyond that goes through the
+  // caption's full-size link.
+  @media (min-width: 78em) {
+    figure { width: 48rem; margin-left: calc((100% - 48rem) / 2); }
+  }
+
   // Embedded PDFs — several posts are a short note wrapping a full paper.
   iframe {
     width: 100%;

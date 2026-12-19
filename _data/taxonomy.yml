@@ -91,7 +91,7 @@ topics:
   - id: physics
     label: Physics
     group: domain
-    note: Mechanical physics, vibration, fatigue and damage.
+    note: Mechanical and statistical physics — vibration, fatigue, damage, stochastic dynamics.
   - id: remote-sensing
     label: Remote sensing
     group: domain
@@ -112,6 +112,10 @@ topics:
     label: Finance & geopolitics
     group: domain
     note: Quantitative finance and the political economy of capital.
+  - id: quant
+    label: Quant
+    group: domain
+    note: Market risk as a measured object — drawdowns, tails, tipping probabilities, risk bands.
   - id: ai-governance
     label: AI governance
     group: domain
@@ -160,6 +164,9 @@ kinds:
   - id: research
     label: Research
     blurb: Peer-facing research output — reviews, studies, theses.
+  - id: exploration
+    label: Exploratory research
+    blurb: Side investigations run far enough to be judged, inside or beside the thesis.
   - id: review
     label: Literature review
     blurb: Structured surveys of a body of work.
