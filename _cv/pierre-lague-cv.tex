@@ -46,14 +46,14 @@
 \titleformat{\section}
   {\normalfont\footnotesize\bfseries\color{accent}\MakeUppercase}
   {}{0pt}{}[\vspace{-0.85em}\rule{\linewidth}{0.4pt}]
-\titlespacing*{\section}{0pt}{1.40em}{0.72em}
+\titlespacing*{\section}{0pt}{1.35em}{0.70em}
 
 % --- entry macros -----------------------------------------------------
 % \entry{title}{right-hand side (dates, venue, status)}
 % Two minipages rather than \hfill: a long title wraps inside its own
 % column instead of running into the date.
 \newcommand{\entry}[2]{%
-  \par\vspace{0.52em}%
+  \par\vspace{0.49em}%
   \noindent%
   \begin{minipage}[t]{0.745\linewidth}\raggedright\strut\textbf{#1}\end{minipage}%
   \hfill%
@@ -86,13 +86,15 @@ Inria Rennes (I4S) $\times$ DGA $\times$ Université d'Angers}\\[0.5em]
 Rennes, France}
 
 % =====================================================================
-\section{Research}
+\section{Research Interests}
 
-Extreme-value statistics and deep learning. The current line of work treats
-extrapolation beyond the observed record as an out-of-distribution problem: what
-a model reports at a long horizon cannot be checked on held-out data, so the
-guarantee has to be established before the fit rather than after it. Earlier
-work was in multi-agent reinforcement learning.
+Extreme value theory, tail risk, time series, machine learning.
+
+\smallskip
+Current work: what pooling heterogeneous regimes costs when extrapolating past
+the sample --- a closed-form bound on the error, and a homogeneity test that
+settles the question before the model is fitted. Earlier: multi-agent
+reinforcement learning; forecasting in production.
 
 % =====================================================================
 \section{Manuscripts}
@@ -116,38 +118,51 @@ work was in multi-agent reinforcement learning.
 \entry{A Framework for Non-Stationary Vibration Environmental Tailoring: Theoretical Foundations and Open-Source Implementation}{MSSP}
 \sub{P. Lague, A. Clou, S. Aubin, M. Doehler, N. Gutowski, C. Droz.
 \status{Tutorial proposal submitted for prior approval.} Foundations, validation
-and open-source implementation of the procedure that derives a laboratory
-vibration specification from measured field data, under MIL-STD-810H and NATO
-STANAG 4370.}
+and open-source implementation of the procedure deriving a test specification
+from measured field data, under MIL-STD-810H and NATO STANAG 4370.}
 
 % =====================================================================
-\section{Talks}
+\section{Applied Research}
 
-\entry{The Price of Pooling --- quand des groupes hétérogènes faussent l'extrapolation des extrêmes}{Dec 2026}
-\sub{Seminar, LERIA laboratory, Université d'Angers. Slides in French.}
+\entry{Measuring fragility: tipping probabilities and risk cones on market drawdowns}{2026}
+\sub{Self-directed study, written up at
+\href{https://jakcrimson.github.io/posts/sieve-of-eratosthenes-to-extreme-events/}{jakcrimson.github.io}.
+Replaces directional forecasting with three quantities that survive arbitrage:
+the corridor a drawdown travels, a calibrated probability of reaching a bear
+market before recovering, and a 30-day risk band with fitted tails.}
+\begin{points}
+  \item NASDAQ, fitted on 1985--2016 and tested on 2017--2026: the tipping
+        probability cuts Brier score by 36\% against the base rate (AUC 0.90);
+        the 30-day 5--95\% band covers 89.7\% against a 90\% target, beating a
+        constant-volatility benchmark on Winkler. Replicated across five asset
+        classes, and reports its failures --- annual re-estimation loses to the
+        static fit, and the tipping probability beats nothing on the CAC 40.
+\end{points}
 
 % =====================================================================
-\section{Service}
+\section{Service and Talks}
 
 % The review folder holds 4 assigned submissions but only 2 written reviews
 % (502, 916). Stated without a count so nothing is claimed above what is
 % evidenced — put the real number back if all 4 were completed.
 \entry{Reviewer, AISTATS 2027}{}
 
+\entry{The Price of Pooling --- quand des groupes hétérogènes faussent l'extrapolation des extrêmes}{Dec 2026}
+\sub{Seminar, LERIA laboratory, Université d'Angers. Slides in French.}
+
 % =====================================================================
 \section{Software}
 
 \entry{\texttt{e-contract} --- reference implementation of the $\varepsilon$-contract}{Python}
-\sub{Every closed form and constant of the paper re-derived programmatically; 38
-experiment scripts reproducing all tables and figures end to end; supplementary
-material byte-identical to the submitted archive.}
+\sub{Every closed form and constant re-derived programmatically; 38 scripts
+reproducing all tables and figures end to end; supplementary material
+byte-identical to the submitted archive.}
 
 \entry{\texttt{DBMPy} --- Disjoint Block Method for vibration analysis}{Python, open source}
 \sub{With DGA Techniques Terrestres. AFNOR-compliant toolkit for vibration
-analysis and life-profile synthesis, built to replace closed in-house tooling in
-qualification work. The standard it implements is the most developed environment
-tailoring standard in use and is being proposed for NATO adoption. Documentation
-on Inria GitLab Pages; software deposit filed.}
+analysis and life-profile synthesis, replacing closed in-house tooling in
+qualification work; the standard it implements is being proposed for NATO
+adoption. Documentation on Inria GitLab Pages; software deposit filed.}
 
 % =====================================================================
 \section{Education}
@@ -174,9 +189,9 @@ Arnaud Clou (DGA).}
 \section{Experience}
 
 \entry{Machine Learning Engineer, apprenticeship}{Sep 2024 --- Aug 2025}
-\sub{Sudo Group, Lille --- R\&D team. Time-series forecasting for cloud
-commitment recommendation; led the research track and shipped the resulting
-production features.}
+\sub{Sudo Group, Lille --- R\&D team. Forecasting models for cloud commitment
+sizing, in production; led the research track and shipped the features that came
+out of it.}
 
 \entry{AI Research Engineer, intern}{Jan --- Feb 2023}
 \sub{CNRS, OSUR, Rennes. Objective evaluation of a 3D point cloud classification
@@ -208,28 +223,27 @@ variational auto-encoders. Lectures, labs and two written exams. Taught in Frenc
 \entry{Leveraging Machine Learning for Dynamic Cloud Commitment Recommendations}{2025}
 \sub{Apprenticeship thesis, Sudo Group. Reviewed by Pr.\ Marc Tommasi (Université de Lille).}
 
-\entry{Reinforcement learning and general-purpose communication in complex environments}{2023}
-\sub{Research report, Université de Lille.}
 
 % =====================================================================
 \section{Writing on AI Governance}
 
-\entry{A Moment to Talk About AI}{2026}
-\sub{Why frontier labs need binding, synchronised pacing rules, and why
-early-career researchers should sit on the bodies that write them.}
-
-\entry{WAIRO --- A Global AI Regulation Framework}{2025}
-\sub{A proposal for an independent global AI regulation office: departmental
-structure, funding model, and a phased route to adoption.}
+\entry{Two essays: \emph{A Moment to Talk About AI}; \emph{WAIRO --- A Global AI Regulation Framework}}{2026; 2025}
+\sub{The case for binding, synchronised pacing rules on frontier labs; and a
+design for an independent global regulation office, with its funding model and a
+phased route to adoption.}
 
 % =====================================================================
+% The last line of Technical lands just past the second page; let the page
+% take it rather than tighten the leading or cut a method.
+\enlargethispage{3\baselineskip}
 \section{Technical}
 
 {\small
 \textbf{Languages \& tools} \quad Python (NumPy, SciPy, PyTorch), R, C++, \LaTeX, Git.\\[0.25em]
-\textbf{Methods} \quad Extreme-value theory, out-of-distribution extrapolation,
-physics-informed neural networks, multi-agent reinforcement learning, deep
-learning, signal processing (time, frequency, time--frequency).\\[0.25em]
+\textbf{Methods} \quad Extreme-value theory and tail estimation; backtesting and
+proper scoring rules (Brier, pinball, Winkler); Monte Carlo and rare-event
+simulation; time series and signal processing; deep, physics-informed and
+multi-agent reinforcement learning.\\[0.25em]
 \textbf{Spoken} \quad French (native), English (bilingual --- TOEIC 980).
 }
 
