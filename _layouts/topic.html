@@ -2,13 +2,13 @@
 layout: default
 ---
 
-{%- assign topic = site.data.taxonomy.topics | where: "id", page.tag | first -%}
+{%- assign topic = site.data.taxonomy.topics | where: "id", page.title | first -%}
 {%- assign group = site.data.taxonomy.groups | where: "id", topic.group | first -%}
 
 <div class="wrap">
   <header class="pagehead">
     <span class="label pagehead__kicker">Topic{% if group %} · {{ group.label }}{% endif %}</span>
-    <h1 class="pagehead__title">{{ topic.label | default: page.tag }}</h1>
+    <h1 class="pagehead__title">{{ topic.label | default: page.title }}</h1>
     {%- if topic.note %}<p class="pagehead__lede">{{ topic.note }}</p>{% endif %}
   </header>
 
